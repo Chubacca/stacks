@@ -1,0 +1,26 @@
+{
+  "version": 7,
+  "repo": {
+    "baseBranch": "main"
+  },
+  "ready": {
+    "checks": [
+      "bun run check-all"
+    ]
+  },
+  "integrations": {
+    "github": {
+      "owner": "Chubacca",
+      "repo": "stacks",
+      "use": {
+        "sourceControl": "write"
+      }
+    },
+    "orca": {
+      "use": {
+        "workspaces": true,
+        "browser": true
+      }
+    }
+  }
+}
