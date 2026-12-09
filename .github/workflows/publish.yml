@@ -39,7 +39,13 @@ jobs:
         # back to main, then publishes — no separate "Version Packages" PR.
         run: |
           # Consume pending changesets: bump versions + write changelogs.
-          bun run version
+          # A merge that changed no package carries no changeset, and
+          # `changeset version` exits 1 when it finds none, so skip it then.
+          if compgen -G ".changeset/*.md" | grep -qv '^\.changeset/README\.md$'; then
+            bun run version
+          else
+            echo "No pending changesets; nothing to version."
+          fi
 
           # If anything changed, commit the bumps back to main.
           # [skip ci] avoids a redundant re-run of this workflow.
